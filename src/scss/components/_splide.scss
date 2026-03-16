@@ -1,0 +1,77 @@
+// components/_splide.scss
+// Override Splide base CSS dari CDN.
+// Load order: splide.min.css (CDN) → tw.css → components.css (ini)
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins"    as m;
+
+.splide {
+  padding-bottom: v.sp(8);
+
+  &__track { border-radius: v.r("xl"); }
+
+  &__slide { padding: v.sp(1) v.sp(2); }
+}
+
+// ── Arrows ───────────────────────────────────────────────────
+.splide__arrow {
+  width: 44px;
+  height: 44px;
+  background: v.color("white") !important;
+  border: 1.5px solid v.color("gray-200") !important;
+  border-radius: 9999px;
+  box-shadow: v.sh("sm");
+  opacity: 1 !important;
+  transition: all v.$ease;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: v.color("gray-700") !important;
+  }
+
+  &:hover:not(:disabled) {
+    background: v.color("primary") !important;
+    border-color: v.color("primary") !important;
+    box-shadow: v.sh("md");
+    svg { fill: #fff !important; }
+  }
+
+  &:disabled { opacity: 0.3 !important; }
+
+  &--prev { left: -0.5rem; }
+  &--next { right: -0.5rem; }
+}
+
+// ── Pagination ───────────────────────────────────────────────
+.splide__pagination {
+  bottom: 0;
+  gap: v.sp(1.5);
+
+  &__page {
+    width: 8px;
+    height: 8px;
+    background: v.color("gray-300");
+    border-radius: 9999px;
+    border: none;
+    padding: 0;
+    margin: 0 !important;
+    transition: all v.$ease;
+    opacity: 1;
+
+    &.is-active {
+      background: v.color("primary");
+      width: 24px;
+      border-radius: 4px;
+      transform: none;
+    }
+  }
+}
+
+// ── Demo slider wrapper ───────────────────────────────────────
+.demo-slider {
+  position: relative;
+  padding: v.sp(2) v.sp(6) v.sp(10);
+  background: v.color("gray-50");
+  border-radius: v.r("2xl");
+  border: 1px solid v.color("gray-200");
+}

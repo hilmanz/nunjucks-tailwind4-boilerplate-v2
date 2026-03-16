@@ -1,0 +1,51 @@
+// abstracts/_mixins.scss
+@use "sass:map";
+@use "variables" as v;
+
+@mixin bp($size) {
+  $breaks: ("sm": 640px, "md": 768px, "lg": 1024px, "xl": 1280px);
+  $val: map.get($breaks, $size);
+  @if $val { @media (min-width: #{$val}) { @content; } }
+}
+
+@mixin bp-below($size) {
+  $breaks: ("sm": 640px, "md": 768px, "lg": 1024px, "xl": 1280px);
+  $val: map.get($breaks, $size);
+  @if $val { @media (max-width: calc(#{$val} - 1px)) { @content; } }
+}
+
+@mixin container($max: 1280px) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  padding-inline: v.sp(4);
+  @include bp("sm") { padding-inline: v.sp(6); }
+  @include bp("lg") { padding-inline: v.sp(8); }
+}
+
+@mixin flex-center   { display: flex; align-items: center; justify-content: center; }
+@mixin flex-between  { display: flex; align-items: center; justify-content: space-between; }
+@mixin flex-col      { display: flex; flex-direction: column; }
+
+@mixin truncate      { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@mixin line-clamp($n: 2) {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $n;
+}
+
+@mixin gradient-text($from, $to) {
+  background: linear-gradient(to right, $from, $to);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@mixin slide-up($dur: .4s, $delay: 0s) {
+  animation: slideUp $dur ease $delay both;
+}
+
+@mixin cvars($map) {
+  @each $k, $val in $map { --#{$k}: #{$val}; }
+}

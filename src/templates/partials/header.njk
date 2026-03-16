@@ -1,0 +1,46 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="/index.html" class="site-header__logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      {{ siteName }}
+    </a>
+
+    <nav class="site-header__nav">
+      {% for item in nav %}
+        <a href="{{ item.url }}"
+           class="site-header__nav-link{% if item.active %} is-active{% endif %}">
+          {{ item.label }}
+        </a>
+      {% endfor %}
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="/contact.html" class="btn btn--primary btn--sm">Hubungi Kami</a>
+    </div>
+
+    <button id="menu-toggle"
+            class="site-header__burger"
+            aria-label="Toggle menu"
+            aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu"
+       class="site-header__mobile"
+       aria-hidden="true">
+    {% for item in nav %}
+      <a href="{{ item.url }}"
+         class="site-header__mobile-link{% if item.active %} is-active{% endif %}">
+        {{ item.label }}
+      </a>
+    {% endfor %}
+    <a href="/contact.html" class="btn btn--primary btn--sm site-header__mobile-cta">
+      Hubungi Kami
+    </a>
+  </div>
+</header>

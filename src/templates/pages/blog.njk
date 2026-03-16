@@ -1,0 +1,53 @@
+{% extends "layouts/base.njk" %}
+{% block title %}Blog — {{ siteName }}{% endblock %}
+
+{% set posts = [
+  { title: "Mengenal Nunjucks sebagai Alternatif Twig", desc: "Sintaks identik, berjalan di Node.js, output statis.", tag: "Tutorial", icon: "📝", date: "10 Mar 2025" },
+  { title: "Tailwind CSS 4 — Apa yang Baru?",           desc: "Performa lebih cepat, konfigurasi lebih sederhana.", tag: "CSS",      icon: "🎨", date: "8 Mar 2025" },
+  { title: "SCSS Architecture 7-1 Pattern",             desc: "Cara organisasi file SCSS yang scalable.",           tag: "SCSS",     icon: "⚙️", date: "5 Mar 2025" },
+  { title: "GSAP ScrollTrigger dari Nol",               desc: "Tutorial lengkap animasi scroll.",                  tag: "GSAP",     icon: "✨", date: "3 Mar 2025" },
+  { title: "Three.js untuk Background Effect",          desc: "Hero background partikel dan globe 3D.",            tag: "Three.js", icon: "🌐", date: "1 Mar 2025" },
+  { title: "Deploy Static Site ke Netlify",             desc: "Build sekali, deploy ke mana saja — gratis.",       tag: "Deploy",   icon: "🚀", date: "28 Feb 2025" }
+] %}
+
+{% block content %}
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge badge--gray">Blog</span>
+      <h1 class="page-hero__title">Artikel &amp; Tutorial</h1>
+      <p class="page-hero__desc">{{ posts | length }} artikel tersedia</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card-grid blog-grid">
+        {% for post in posts %}
+        <a href="#" class="card card--hover card--link">
+          <div class="card__header">
+            <span class="card__icon">{{ post.icon }}</span>
+            <div class="card__body">
+              <span class="card__tag">{{ post.tag }}</span>
+              <p class="card__title">{{ post.title }}</p>
+              <p class="card__desc">{{ post.desc }}</p>
+            </div>
+          </div>
+          <div class="card__footer">
+            <span class="card__date">{{ post.date }}</span>
+            <span class="card__read-more">Baca →</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      <div style="margin-top: 3rem; text-align: center;">
+        <a href="/index.html" class="btn btn--outline">← Kembali ke Home</a>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}
+
+{% block scripts %}
+  <script type="module" src="/js/blog.bundle.js"></script>
+{% endblock %}

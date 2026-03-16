@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}{{ siteName }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% endblock %}"/>
+
+  {# Splide.js CSS — load sebelum override #}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4/dist/css/splide.min.css"/>
+
+  {# Tailwind utilities #}
+  <link rel="stylesheet" href="/css/tw.css"/>
+
+  {# SCSS components (override Splide + custom components) #}
+  <link rel="stylesheet" href="/css/components.css"/>
+
+  {# Inline — header responsive, tidak bisa di-override file CSS manapun #}
+  <style>
+    .site-header__burger{display:flex!important}
+    .site-header__nav,.site-header__actions{display:none}
+    .site-header__mobile{display:none!important}
+    @media(min-width:768px){
+      .site-header__burger{display:none!important}
+      .site-header__nav,.site-header__actions{display:flex!important}
+    }
+    @media(max-width:767px){
+      .site-header__mobile[aria-hidden="false"]{display:flex!important}
+    }
+  </style>
+
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col">
+
+  {% include "partials/header.njk" %}
+
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.njk" %}
+
+  <script type="module" src="/js/main.bundle.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

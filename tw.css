@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/*
+  Scan hanya public/*.html (hasil compile Nunjucks).
+  Workflow: njk berubah → rebuild HTML → tailwind re-compile → inject CSS.
+  JANGAN scan src/templates langsung karena .njk bukan HTML valid.
+*/
+@source "./public";

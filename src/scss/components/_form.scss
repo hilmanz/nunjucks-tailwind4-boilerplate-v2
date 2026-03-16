@@ -1,0 +1,31 @@
+// components/_form.scss
+@use "../abstracts/variables" as v;
+
+.form-group { display: flex; flex-direction: column; gap: v.sp(1.5); }
+.form-label { font-size: v.fs("sm"); font-weight: 500; color: v.color("gray-700"); }
+.required   { color: v.color("error"); margin-left: 2px; }
+.form-hint  { font-size: v.fs("xs"); color: v.color("gray-400"); }
+.form-error { font-size: v.fs("xs"); color: v.color("error"); }
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%; padding: v.sp(2.5) v.sp(4);
+  border: 1.5px solid v.color("gray-300"); border-radius: v.r("xl");
+  background: #fff; font-size: v.fs("sm"); color: v.color("gray-900");
+  outline: none; transition: border-color v.$ease-fast, box-shadow v.$ease-fast;
+  &::placeholder { color: v.color("gray-400"); }
+  &:focus { border-color: v.color("primary"); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+}
+.form-textarea { resize: vertical; min-height: 120px; }
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .75rem center; background-size: 16px; padding-right: 2.5rem;
+}
+
+.form-check {
+  display: flex; align-items: center; gap: v.sp(2.5); cursor: pointer;
+  input { width: 18px; height: 18px; accent-color: v.color("primary"); flex-shrink: 0; cursor: pointer; }
+  span  { font-size: v.fs("sm"); color: v.color("gray-700"); }
+}

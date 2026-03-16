@@ -1,0 +1,15 @@
+// base/_animations.scss
+@keyframes slideUp   { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn    { from { opacity:0; } to { opacity:1; } }
+@keyframes spin      { to   { transform:rotate(360deg); } }
+@keyframes bouncey   { 0%,100% { transform:translateX(-50%) translateY(0); } 50% { transform:translateX(-50%) translateY(6px); } }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+  &.is-visible { opacity: 1; transform: translateY(0); }
+  @for $i from 1 through 8 {
+    &:nth-child(#{$i}) { transition-delay: #{($i - 1) * 100}ms; }
+  }
+}

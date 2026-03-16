@@ -1,0 +1,31 @@
+// base/_reset.scss
+@use "../abstracts/variables" as v;
+@use "sass:string";
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: string.unquote(v.$font-sans);
+  font-size: v.fs("base");
+  line-height: 1.6;
+  color: v.color("gray-900");
+  background: v.color("white");
+}
+
+img, svg, video { display: block; max-width: 100%; }
+a               { color: inherit; text-decoration: none; }
+button          { cursor: pointer; font: inherit; border: none; background: none; }
+input, textarea, select { font: inherit; }
+ul, ol          { list-style: none; padding: 0; margin: 0; }
+p               { margin: 0; }
+
+::selection {
+  background: v.color("primary-light");
+  color: v.color("primary-dark");
+}

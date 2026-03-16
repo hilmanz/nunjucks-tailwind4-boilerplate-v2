@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home — MySite</title>
+  <meta name="description" content=""/>
+
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4/dist/css/splide.min.css"/>
+
+  
+  <link rel="stylesheet" href="/css/tw.css"/>
+
+  
+  <link rel="stylesheet" href="/css/components.css"/>
+
+  
+  <style>
+    .site-header__burger{display:flex!important}
+    .site-header__nav,.site-header__actions{display:none}
+    .site-header__mobile{display:none!important}
+    @media(min-width:768px){
+      .site-header__burger{display:none!important}
+      .site-header__nav,.site-header__actions{display:flex!important}
+    }
+    @media(max-width:767px){
+      .site-header__mobile[aria-hidden="false"]{display:flex!important}
+    }
+  </style>
+
+  
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="site-header">
+  <div class="site-header__inner">
+    <a href="/index.html" class="site-header__logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      MySite
+    </a>
+
+    <nav class="site-header__nav">
+      
+        <a href="/index.html"
+           class="site-header__nav-link is-active">
+          Home
+        </a>
+      
+        <a href="/about.html"
+           class="site-header__nav-link">
+          Tentang
+        </a>
+      
+        <a href="/blog.html"
+           class="site-header__nav-link">
+          Blog
+        </a>
+      
+        <a href="/contact.html"
+           class="site-header__nav-link">
+          Kontak
+        </a>
+      
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="/contact.html" class="btn btn--primary btn--sm">Hubungi Kami</a>
+    </div>
+
+    <button id="menu-toggle"
+            class="site-header__burger"
+            aria-label="Toggle menu"
+            aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu"
+       class="site-header__mobile"
+       aria-hidden="true">
+    
+      <a href="/index.html"
+         class="site-header__mobile-link is-active">
+        Home
+      </a>
+    
+      <a href="/about.html"
+         class="site-header__mobile-link">
+        Tentang
+      </a>
+    
+      <a href="/blog.html"
+         class="site-header__mobile-link">
+        Blog
+      </a>
+    
+      <a href="/contact.html"
+         class="site-header__mobile-link">
+        Kontak
+      </a>
+    
+    <a href="/contact.html" class="btn btn--primary btn--sm site-header__mobile-cta">
+      Hubungi Kami
+    </a>
+  </div>
+</header>
+
+
+  <main class="flex-1">
+    
+
+  
+  <section class="hero">
+    <div id="hero-canvas" class="hero__canvas"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Nunjucks + Tailwind 4 + SCSS</p>
+      <h1 class="hero__title text-amber-300">
+        Template Boilerplate<br><em>mirip Twig</em>, tanpa Twig
+      </h1>
+      <p class="hero__subtitle">
+        Layout inheritance, partial, macro, SCSS components, GSAP, Three.js, dan Splide — semua terintegrasi.
+      </p>
+      <div class="hero__cta">
+        <a href="/about.html" class="btn btn--primary btn--lg">Lihat Demo</a>
+        <a href="/blog.html" class="btn btn--outline btn--lg">Baca Blog</a>
+      </div>
+    </div>
+    <div class="hero__scroll-hint">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+      Scroll
+    </div>
+  </section>
+
+  
+  <section class="section section--alt">
+    <div class="container">
+      <div class="stats-grid">
+        
+        
+        <div class="stat-item reveal">
+          <p class="stat-item__value">
+            <span class="stat-number" data-target="4">0</span>
+          </p>
+          <p class="stat-item__label">Library Terintegrasi</p>
+        </div>
+        
+        <div class="stat-item reveal">
+          <p class="stat-item__value">
+            <span class="stat-number" data-target="12">0</span>+
+          </p>
+          <p class="stat-item__label">SCSS Components</p>
+        </div>
+        
+        <div class="stat-item reveal">
+          <p class="stat-item__value">
+            <span class="stat-number" data-target="100">0</span>%
+          </p>
+          <p class="stat-item__label">Static Output</p>
+        </div>
+        
+        <div class="stat-item reveal">
+          <p class="stat-item__value">
+            <span class="stat-number" data-target="0">0</span>
+          </p>
+          <p class="stat-item__label">Konfigurasi Ribet</p>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Splide.js</span>
+        <h2 class="section__title">Carousel / Slider</h2>
+        <p class="section__desc">Auto-init via <code>data-splide</code> attribute. Override style di <code>scss/components/_splide.scss</code>.</p>
+      </div>
+      <div class="demo-slider">
+        <div class="splide" data-splide='{"type":"loop","perPage":3,"gap":"1.5rem","breakpoints":{"768":{"perPage":1},"1024":{"perPage":2}}}'>
+          <div class="splide__track">
+            <ul class="splide__list">
+              
+              
+              <li class="splide__slide">
+                <div class="card">
+                  <div class="card__header">
+                    <span class="card__icon">🧩</span>
+                    <div class="card__body">
+                      <p class="card__title">Nunjucks Templating</p>
+                      <p class="card__desc">Extend, block, include, macro.</p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              
+              <li class="splide__slide">
+                <div class="card">
+                  <div class="card__header">
+                    <span class="card__icon">🎨</span>
+                    <div class="card__body">
+                      <p class="card__title">Tailwind CSS 4</p>
+                      <p class="card__desc">Utility modern tanpa config.</p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              
+              <li class="splide__slide">
+                <div class="card">
+                  <div class="card__header">
+                    <span class="card__icon">⚙️</span>
+                    <div class="card__body">
+                      <p class="card__title">SCSS Components</p>
+                      <p class="card__desc">Arsitektur modular 7-1.</p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              
+              <li class="splide__slide">
+                <div class="card">
+                  <div class="card__header">
+                    <span class="card__icon">✨</span>
+                    <div class="card__body">
+                      <p class="card__title">GSAP ScrollTrigger</p>
+                      <p class="card__desc">Animasi scroll powerful.</p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              
+              <li class="splide__slide">
+                <div class="card">
+                  <div class="card__header">
+                    <span class="card__icon">🌐</span>
+                    <div class="card__body">
+                      <p class="card__title">Three.js Presets</p>
+                      <p class="card__desc">Partikel, globe, geometri 3D.</p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              
+              <li class="splide__slide">
+                <div class="card">
+                  <div class="card__header">
+                    <span class="card__icon">🎠</span>
+                    <div class="card__body">
+                      <p class="card__title">Splide.js</p>
+                      <p class="card__desc">Carousel ringan &amp; fleksibel.</p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header section__header--center">
+        <span class="section__label">GSAP ScrollTrigger</span>
+        <h2 class="section__title">Animasi saat scroll</h2>
+        <p class="section__desc">Card muncul stagger saat masuk viewport.</p>
+      </div>
+      <div class="gsap-demo-grid gsap-stagger">
+        
+        
+        <div class="card card--hover">
+          <div class="card__header">
+            <span class="card__icon">🧱</span>
+            <div class="card__body">
+              <span class="card__tag">Core</span>
+              <p class="card__title">Layout Inheritance</p>
+              <p class="card__desc">Base layout inject header &amp; footer otomatis ke setiap halaman.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card card--hover">
+          <div class="card__header">
+            <span class="card__icon">📐</span>
+            <div class="card__body">
+              <span class="card__tag">SCSS</span>
+              <p class="card__title">SCSS @use / @forward</p>
+              <p class="card__desc">Modular: abstracts, base, components, layouts, pages.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card card--hover">
+          <div class="card__header">
+            <span class="card__icon">⚡</span>
+            <div class="card__body">
+              <span class="card__tag">Build</span>
+              <p class="card__title">Vite Bundler</p>
+              <p class="card__desc">Tree-shaking otomatis, vendor chunks terpisah.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card card--hover">
+          <div class="card__header">
+            <span class="card__icon">🎬</span>
+            <div class="card__body">
+              <span class="card__tag">GSAP</span>
+              <p class="card__title">GSAP Presets</p>
+              <p class="card__desc">animateReveal, animateStagger, animateCounter.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card card--hover">
+          <div class="card__header">
+            <span class="card__icon">🌐</span>
+            <div class="card__body">
+              <span class="card__tag">3D</span>
+              <p class="card__title">Three.js Presets</p>
+              <p class="card__desc">createParticleScene, createGlobeScene.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card card--hover">
+          <div class="card__header">
+            <span class="card__icon">🚀</span>
+            <div class="card__body">
+              <span class="card__tag">Deploy</span>
+              <p class="card__title">Static Output</p>
+              <p class="card__desc">Deploy ke Netlify, Vercel, atau cPanel.</p>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="section">
+    <div class="container--sm">
+      <div class="section__header">
+        <span class="section__label">SCSS Components</span>
+        <h2 class="section__title">Komponen siap pakai</h2>
+      </div>
+
+      <div class="component-showcase">
+
+        <div class="showcase-group">
+          <p class="showcase-group__label">Badge variants</p>
+          <div class="showcase-group__row">
+            <span class="badge badge--blue badge--dot">Blue</span>
+            <span class="badge badge--green badge--dot">Green</span>
+            <span class="badge badge--red badge--dot">Red</span>
+            <span class="badge badge--yellow badge--dot">Yellow</span>
+            <span class="badge badge--purple badge--dot">Purple</span>
+            <span class="badge badge--gray">Gray</span>
+          </div>
+        </div>
+
+        <div class="showcase-group">
+          <p class="showcase-group__label">Button variants</p>
+          <div class="showcase-group__row">
+            <button class="btn btn--primary">Primary</button>
+            <button class="btn btn--secondary">Secondary</button>
+            <button class="btn btn--outline">Outline</button>
+            <button class="btn btn--ghost">Ghost</button>
+            <button class="btn btn--danger">Danger</button>
+          </div>
+          <div class="showcase-group__row" style="margin-top: 0.75rem;">
+            <button class="btn btn--primary btn--sm">Small</button>
+            <button class="btn btn--primary">Default</button>
+            <button class="btn btn--primary btn--lg">Large</button>
+            <button class="btn btn--primary btn--xl">XL</button>
+          </div>
+        </div>
+
+        <div class="showcase-group">
+          <p class="showcase-group__label">Form components</p>
+          <div class="form-stack">
+            <div class="form-group">
+              <label class="form-label">Nama <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="Nama lengkap" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Pilih Opsi</label>
+              <select class="form-select">
+                <option>Pilih satu...</option>
+                <option>Opsi A</option>
+                <option>Opsi B</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Pesan</label>
+              <textarea class="form-textarea" placeholder="Tulis pesan..."></textarea>
+            </div>
+            <label class="form-check">
+              <input type="checkbox" />
+              <span>Saya setuju dengan syarat dan ketentuan</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="showcase-group">
+          <p class="showcase-group__label">Modal</p>
+          <button class="btn btn--outline" data-modal-open="demo-modal">Buka Modal</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="modal__overlay" id="demo-modal">
+    <div class="modal__box">
+      <div class="modal__header">
+        <h3 class="modal__title">Demo Modal</h3>
+        <button class="modal__close" data-modal-close>
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p>Modal dikontrol via <code>data-modal-open</code> dan <code>data-modal-close</code>.</p>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost btn--sm" data-modal-close>Tutup</button>
+        <button class="btn btn--primary btn--sm">Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+
+
+  </main>
+
+  <footer class="site-footer">
+  <div style="max-width:72rem;margin:0 auto;padding:3rem 1rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;">
+
+      <div>
+        <p style="color:#fff;font-weight:700;font-size:1.125rem;margin-bottom:.75rem;">MySite</p>
+        <p style="font-size:.875rem;line-height:1.75;color:#9ca3af;">
+          Boilerplate modern — Nunjucks + Tailwind CSS 4 + SCSS.
+        </p>
+      </div>
+
+      <div>
+        <p style="color:#fff;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;">Navigasi</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem;">
+          
+            <li>
+              <a href="/index.html" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                Home
+              </a>
+            </li>
+          
+            <li>
+              <a href="/about.html" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                Tentang
+              </a>
+            </li>
+          
+            <li>
+              <a href="/blog.html" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                Blog
+              </a>
+            </li>
+          
+            <li>
+              <a href="/contact.html" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                Kontak
+              </a>
+            </li>
+          
+        </ul>
+      </div>
+
+      <div>
+        <p style="color:#fff;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;">Kontak</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem;font-size:.875rem;">
+          <li>
+            <a href="mailto:hello@mysite.com" style="color:#9ca3af;text-decoration:none;"
+               onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+              hello@mysite.com
+            </a>
+          </li>
+          <li style="color:#6b7280;">Bandung, Indonesia</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #1f2937;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;font-size:.75rem;color:#4b5563;">
+      <p>&copy; 2026 MySite. All rights reserved.</p>
+      <p>Built with Nunjucks + Tailwind CSS 4</p>
+    </div>
+  </div>
+</footer>
+
+
+  <script type="module" src="/js/main.bundle.js"></script>
+  
+  <script type="module" src="/js/home.bundle.js"></script>
+
+</body>
+</html>

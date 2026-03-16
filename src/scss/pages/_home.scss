@@ -1,0 +1,64 @@
+// pages/_home.scss
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins"    as m;
+
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden;
+
+  &__canvas { position: absolute; inset: 0; z-index: 0; }
+
+  &__content {
+    position: relative; z-index: 1;
+    text-align: center; padding: v.sp(8) v.sp(4);
+    max-width: 800px; margin-inline: auto;
+  }
+
+  &__eyebrow {
+    font-size: v.fs("sm"); font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: v.color("primary");
+    margin-bottom: v.sp(4);
+    @include m.slide-up(.4s);
+  }
+
+  &__title {
+    font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800;
+    line-height: 1.1; letter-spacing: -.04em; color: v.color("gray-900");
+    margin-bottom: v.sp(6); margin-top: 0;
+    @include m.slide-up(.5s, .1s);
+    em { font-style: normal; @include m.gradient-text(v.color("primary"), #818cf8); }
+  }
+
+  &__subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem); color: v.color("gray-500");
+    max-width: 520px; margin: 0 auto v.sp(8); line-height: 1.75;
+    @include m.slide-up(.5s, .2s);
+  }
+
+  &__cta {
+    display: flex; flex-wrap: wrap; gap: v.sp(3); justify-content: center;
+    @include m.slide-up(.5s, .3s);
+  }
+
+  &__scroll-hint {
+    position: absolute; bottom: v.sp(8); left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    gap: v.sp(2); color: v.color("gray-400"); font-size: v.fs("xs");
+    letter-spacing: .05em;
+    animation: bouncey 2s ease-in-out infinite;
+  }
+}
+
+.gsap-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+  gap: v.sp(5);
+}
+
+.demo-slider {
+  padding: v.sp(4) v.sp(8);
+  background: v.color("gray-50");
+  border-radius: v.r("2xl");
+  border: 1px solid v.color("gray-200");
+}

@@ -1,0 +1,29 @@
+{
+  "name": "nunjucks-tailwind4-boilerplate",
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "dev":        "node scripts/dev.cjs",
+    "build":      "npm run build:html && npm run build:tw && npm run build:scss && npm run build:js",
+    "build:html": "node scripts/build.cjs",
+    "build:tw":   "tailwindcss -i tw.css -o public/css/tw.css --minify",
+    "build:scss": "sass src/scss/main.scss public/css/components.css --style=compressed --no-source-map",
+    "build:js":   "vite build"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "tailwindcss": "^4.0.0",
+    "sass": "^1.77.0",
+    "vite": "^5.3.0",
+    "nunjucks": "^3.2.4",
+    "browser-sync": "^3.0.3",
+    "chokidar": "^3.6.0",
+    "glob": "^10.3.10",
+    "fs-extra": "^11.2.0"
+  },
+  "dependencies": {
+    "@splidejs/splide": "^4.1.4",
+    "gsap": "^3.12.5",
+    "three": "^0.166.0"
+  }
+}

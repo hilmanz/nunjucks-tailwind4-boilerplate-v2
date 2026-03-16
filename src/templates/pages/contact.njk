@@ -1,0 +1,51 @@
+{% extends "layouts/base.njk" %}
+{% block title %}Kontak — {{ siteName }}{% endblock %}
+
+{% block content %}
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge badge--gray">Kontak</span>
+      <h1 class="page-hero__title">Hubungi Kami</h1>
+      <p class="page-hero__desc">Kami akan membalas dalam 1x24 jam.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container--sm">
+      <div class="form-stack reveal">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap <span class="required">*</span></label>
+          <input type="text" class="form-input" placeholder="Nama lengkap kamu" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email <span class="required">*</span></label>
+          <input type="email" class="form-input" placeholder="email@contoh.com" />
+          <span class="form-hint">Kami tidak akan menyebarkan email kamu.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Topik</label>
+          <select class="form-select">
+            <option>Pilih topik...</option>
+            <option>Pertanyaan umum</option>
+            <option>Kerjasama</option>
+            <option>Bug report</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pesan <span class="required">*</span></label>
+          <textarea class="form-textarea" placeholder="Tulis pesanmu di sini..."></textarea>
+        </div>
+        <label class="form-check">
+          <input type="checkbox" />
+          <span>Saya setuju dengan syarat dan ketentuan</span>
+        </label>
+        <div style="display:flex; gap: 0.75rem; padding-top: 0.5rem;">
+          <button class="btn btn--primary btn--lg">Kirim Pesan</button>
+          <a href="/index.html" class="btn btn--ghost btn--lg">← Kembali</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tentang — MySite</title>
+  <meta name="description" content=""/>
+
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4/dist/css/splide.min.css"/>
+
+  
+  <link rel="stylesheet" href="/css/tw.css"/>
+
+  
+  <link rel="stylesheet" href="/css/components.css"/>
+
+  
+  <style>
+    .site-header__burger{display:flex!important}
+    .site-header__nav,.site-header__actions{display:none}
+    .site-header__mobile{display:none!important}
+    @media(min-width:768px){
+      .site-header__burger{display:none!important}
+      .site-header__nav,.site-header__actions{display:flex!important}
+    }
+    @media(max-width:767px){
+      .site-header__mobile[aria-hidden="false"]{display:flex!important}
+    }
+  </style>
+
+  
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="site-header">
+  <div class="site-header__inner">
+    <a href="/index.html" class="site-header__logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      MySite
+    </a>
+
+    <nav class="site-header__nav">
+      
+        <a href="/index.html"
+           class="site-header__nav-link">
+          Home
+        </a>
+      
+        <a href="/about.html"
+           class="site-header__nav-link is-active">
+          Tentang
+        </a>
+      
+        <a href="/blog.html"
+           class="site-header__nav-link">
+          Blog
+        </a>
+      
+        <a href="/contact.html"
+           class="site-header__nav-link">
+          Kontak
+        </a>
+      
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="/contact.html" class="btn btn--primary btn--sm">Hubungi Kami</a>
+    </div>
+
+    <button id="menu-toggle"
+            class="site-header__burger"
+            aria-label="Toggle menu"
+            aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu"
+       class="site-header__mobile"
+       aria-hidden="true">
+    
+      <a href="/index.html"
+         class="site-header__mobile-link">
+        Home
+      </a>
+    
+      <a href="/about.html"
+         class="site-header__mobile-link is-active">
+        Tentang
+      </a>
+    
+      <a href="/blog.html"
+         class="site-header__mobile-link">
+        Blog
+      </a>
+    
+      <a href="/contact.html"
+         class="site-header__mobile-link">
+        Kontak
+      </a>
+    
+    <a href="/contact.html" class="btn btn--primary btn--sm site-header__mobile-cta">
+      Hubungi Kami
+    </a>
+  </div>
+</header>
+
+
+  <main class="flex-1">
+    
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge badge--blue">Tentang Kami</span>
+      <h1 class="page-hero__title">Tentang MySite</h1>
+      <p class="page-hero__desc">
+        Halaman ini meng-extend <code>layouts/base.njk</code> — header &amp; footer muncul otomatis tanpa ditulis ulang.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div class="two-col__text">
+          <span class="section__label">SCSS Architecture</span>
+          <h2 class="section__title">Struktur komponen mirip Twig</h2>
+          <p class="section__desc">Setiap komponen punya file SCSS sendiri. Import satu <code>_index.scss</code> untuk dapat semua.</p>
+          <div style="margin-top: 2rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="/index.html" class="btn btn--outline">← Kembali</a>
+            <a href="/blog.html" class="btn btn--primary">Lihat Blog</a>
+          </div>
+        </div>
+        <div class="two-col__visual canvas-container canvas-container--section">
+          <div id="globe-canvas" style="width:100%;height:100%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="stats-grid">
+        
+        
+        <div class="stat-item reveal">
+          <p class="stat-item__value">
+            <span class="stat-number" data-target="3">0</span>
+          </p>
+          <p class="stat-item__label">Tahun Experience</p>
+        </div>
+        
+        <div class="stat-item reveal">
+          <p class="stat-item__value">
+            <span class="stat-number" data-target="50">0</span>
+          </p>
+          <p class="stat-item__label">Project Selesai</p>
+        </div>
+        
+        <div class="stat-item reveal">
+          <p class="stat-item__value">
+            <span class="stat-number" data-target="99">0</span>
+          </p>
+          <p class="stat-item__label">Client Puas (%)</p>
+        </div>
+        
+        <div class="stat-item reveal">
+          <p class="stat-item__value">
+            <span class="stat-number" data-target="24">0</span>
+          </p>
+          <p class="stat-item__label">Jam Support</p>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container--md">
+      <div class="section__header section__header--center">
+        <span class="section__label">Folder Structure</span>
+        <h2 class="section__title">Satu file per komponen</h2>
+      </div>
+      <div class="card-grid gsap-stagger">
+        
+        
+        <div class="card reveal">
+          <div class="card__header">
+            <span class="card__icon">🔧</span>
+            <div class="card__body">
+              <p class="card__title" style="font-family: monospace;">abstracts/</p>
+              <p class="card__desc">Variables, mixins, functions</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="card__header">
+            <span class="card__icon">📄</span>
+            <div class="card__body">
+              <p class="card__title" style="font-family: monospace;">base/</p>
+              <p class="card__desc">Reset, typography, animations</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="card__header">
+            <span class="card__icon">🧩</span>
+            <div class="card__body">
+              <p class="card__title" style="font-family: monospace;">components/</p>
+              <p class="card__desc">Button, card, badge, form, modal</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="card__header">
+            <span class="card__icon">🏗️</span>
+            <div class="card__body">
+              <p class="card__title" style="font-family: monospace;">layouts/</p>
+              <p class="card__desc">Container, section, header, footer</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="card__header">
+            <span class="card__icon">📑</span>
+            <div class="card__body">
+              <p class="card__title" style="font-family: monospace;">pages/</p>
+              <p class="card__desc">Style spesifik per halaman</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="card__header">
+            <span class="card__icon">📦</span>
+            <div class="card__body">
+              <p class="card__title" style="font-family: monospace;">vendors/</p>
+              <p class="card__desc">Override third-party styles</p>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+
+  </main>
+
+  <footer class="site-footer">
+  <div style="max-width:72rem;margin:0 auto;padding:3rem 1rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;">
+
+      <div>
+        <p style="color:#fff;font-weight:700;font-size:1.125rem;margin-bottom:.75rem;">MySite</p>
+        <p style="font-size:.875rem;line-height:1.75;color:#9ca3af;">
+          Boilerplate modern — Nunjucks + Tailwind CSS 4 + SCSS.
+        </p>
+      </div>
+
+      <div>
+        <p style="color:#fff;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;">Navigasi</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem;">
+          
+            <li>
+              <a href="/index.html" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                Home
+              </a>
+            </li>
+          
+            <li>
+              <a href="/about.html" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                Tentang
+              </a>
+            </li>
+          
+            <li>
+              <a href="/blog.html" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                Blog
+              </a>
+            </li>
+          
+            <li>
+              <a href="/contact.html" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                Kontak
+              </a>
+            </li>
+          
+        </ul>
+      </div>
+
+      <div>
+        <p style="color:#fff;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;">Kontak</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem;font-size:.875rem;">
+          <li>
+            <a href="mailto:hello@mysite.com" style="color:#9ca3af;text-decoration:none;"
+               onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+              hello@mysite.com
+            </a>
+          </li>
+          <li style="color:#6b7280;">Bandung, Indonesia</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #1f2937;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;font-size:.75rem;color:#4b5563;">
+      <p>&copy; 2026 MySite. All rights reserved.</p>
+      <p>Built with Nunjucks + Tailwind CSS 4</p>
+    </div>
+  </div>
+</footer>
+
+
+  <script type="module" src="/js/main.bundle.js"></script>
+  
+  <script type="module" src="/js/about.bundle.js"></script>
+
+</body>
+</html>

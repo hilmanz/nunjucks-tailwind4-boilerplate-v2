@@ -1,0 +1,46 @@
+<footer class="site-footer">
+  <div style="max-width:72rem;margin:0 auto;padding:3rem 1rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;">
+
+      <div>
+        <p style="color:#fff;font-weight:700;font-size:1.125rem;margin-bottom:.75rem;">{{ siteName }}</p>
+        <p style="font-size:.875rem;line-height:1.75;color:#9ca3af;">
+          Boilerplate modern — Nunjucks + Tailwind CSS 4 + SCSS.
+        </p>
+      </div>
+
+      <div>
+        <p style="color:#fff;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;">Navigasi</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem;">
+          {% for item in nav %}
+            <li>
+              <a href="{{ item.url }}" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                {{ item.label }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div>
+        <p style="color:#fff;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;">Kontak</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem;font-size:.875rem;">
+          <li>
+            <a href="mailto:hello@mysite.com" style="color:#9ca3af;text-decoration:none;"
+               onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+              hello@mysite.com
+            </a>
+          </li>
+          <li style="color:#6b7280;">Bandung, Indonesia</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #1f2937;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;font-size:.75rem;color:#4b5563;">
+      <p>&copy; {{ year }} {{ siteName }}. All rights reserved.</p>
+      <p>Built with Nunjucks + Tailwind CSS 4</p>
+    </div>
+  </div>
+</footer>

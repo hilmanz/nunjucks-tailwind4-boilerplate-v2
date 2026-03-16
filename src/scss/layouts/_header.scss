@@ -1,0 +1,102 @@
+// layouts/_header.scss
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins"    as m;
+
+.site-header {
+  position: sticky; top: 0; z-index: v.$z-header;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid v.color("gray-100");
+  box-shadow: v.sh("sm");
+
+  &__inner {
+    @include m.container;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: v.sp(4);
+  }
+
+  &__logo {
+    display: flex; align-items: center; gap: v.sp(2);
+    font-weight: 700; font-size: v.fs("xl");
+    letter-spacing: -.025em; color: v.color("gray-900");
+    flex-shrink: 0;
+    svg { color: v.color("primary"); }
+    &:hover { color: v.color("primary"); }
+  }
+
+  // Desktop nav — hidden by default, shown via inline <style>
+  &__nav {
+    display: none;
+    align-items: center;
+    gap: v.sp(1);
+    margin-left: v.sp(6);
+  }
+
+  &__nav-link {
+    padding: v.sp(1.5) v.sp(3.5);
+    border-radius: v.r("lg");
+    font-size: v.fs("sm"); font-weight: 500;
+    color: v.color("gray-600");
+    transition: all v.$ease-fast;
+    white-space: nowrap;
+    &:hover { color: v.color("gray-900"); background: v.color("gray-100"); }
+    &.is-active { color: #fff; background: v.color("primary"); }
+  }
+
+  &__actions {
+    display: none;
+    align-items: center;
+    gap: v.sp(3);
+    margin-left: auto;
+  }
+
+  // Burger — shown by default, hidden via inline <style> on desktop
+  &__burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px; height: 40px;
+    padding: v.sp(2);
+    margin-left: auto;
+    border-radius: v.r("lg");
+    transition: background v.$ease-fast;
+    flex-shrink: 0;
+    span {
+      display: block; height: 2px;
+      background: v.color("gray-700");
+      border-radius: 2px;
+      transition: all v.$ease;
+      transform-origin: center;
+    }
+    &:hover { background: v.color("gray-100"); }
+    &[aria-expanded="true"] {
+      span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+  }
+
+  // Mobile dropdown — always hidden, JS + inline style controls it
+  &__mobile {
+    display: none;
+    flex-direction: column;
+    gap: v.sp(1);
+    padding: v.sp(3) v.sp(4) v.sp(4);
+    border-top: 1px solid v.color("gray-100");
+    background: v.color("white");
+  }
+
+  &__mobile-link {
+    display: block;
+    padding: v.sp(2.5) v.sp(3.5);
+    border-radius: v.r("lg");
+    font-size: v.fs("sm"); font-weight: 500;
+    color: v.color("gray-600");
+    transition: all v.$ease-fast;
+    &:hover { color: v.color("gray-900"); background: v.color("gray-50"); }
+    &.is-active { color: #fff; background: v.color("primary"); }
+  }
+}

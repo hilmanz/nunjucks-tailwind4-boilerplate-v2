@@ -1,0 +1,90 @@
+{% extends "layouts/base.njk" %}
+{% block title %}Tentang — {{ siteName }}{% endblock %}
+
+{% block content %}
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge badge--blue">Tentang Kami</span>
+      <h1 class="page-hero__title">Tentang {{ siteName }}</h1>
+      <p class="page-hero__desc">
+        Halaman ini meng-extend <code>layouts/base.njk</code> — header &amp; footer muncul otomatis tanpa ditulis ulang.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div class="two-col__text">
+          <span class="section__label">SCSS Architecture</span>
+          <h2 class="section__title">Struktur komponen mirip Twig</h2>
+          <p class="section__desc">Setiap komponen punya file SCSS sendiri. Import satu <code>_index.scss</code> untuk dapat semua.</p>
+          <div style="margin-top: 2rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="/index.html" class="btn btn--outline">← Kembali</a>
+            <a href="/blog.html" class="btn btn--primary">Lihat Blog</a>
+          </div>
+        </div>
+        <div class="two-col__visual canvas-container canvas-container--section">
+          <div id="globe-canvas" style="width:100%;height:100%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="stats-grid">
+        {% set stats = [
+          { value: "3",  label: "Tahun Experience" },
+          { value: "50", label: "Project Selesai" },
+          { value: "99", label: "Client Puas (%)" },
+          { value: "24", label: "Jam Support" }
+        ] %}
+        {% for stat in stats %}
+        <div class="stat-item reveal">
+          <p class="stat-item__value">
+            <span class="stat-number" data-target="{{ stat.value }}">0</span>
+          </p>
+          <p class="stat-item__label">{{ stat.label }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container--md">
+      <div class="section__header section__header--center">
+        <span class="section__label">Folder Structure</span>
+        <h2 class="section__title">Satu file per komponen</h2>
+      </div>
+      <div class="card-grid gsap-stagger">
+        {% set folders = [
+          { name: "abstracts/", desc: "Variables, mixins, functions", icon: "🔧" },
+          { name: "base/",      desc: "Reset, typography, animations", icon: "📄" },
+          { name: "components/",desc: "Button, card, badge, form, modal", icon: "🧩" },
+          { name: "layouts/",   desc: "Container, section, header, footer", icon: "🏗️" },
+          { name: "pages/",     desc: "Style spesifik per halaman", icon: "📑" },
+          { name: "vendors/",   desc: "Override third-party styles", icon: "📦" }
+        ] %}
+        {% for folder in folders %}
+        <div class="card reveal">
+          <div class="card__header">
+            <span class="card__icon">{{ folder.icon }}</span>
+            <div class="card__body">
+              <p class="card__title" style="font-family: monospace;">{{ folder.name }}</p>
+              <p class="card__desc">{{ folder.desc }}</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+{% endblock %}
+
+{% block scripts %}
+  <script type="module" src="/js/about.bundle.js"></script>
+{% endblock %}

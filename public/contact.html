@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kontak — MySite</title>
+  <meta name="description" content=""/>
+
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4/dist/css/splide.min.css"/>
+
+  
+  <link rel="stylesheet" href="/css/tw.css"/>
+
+  
+  <link rel="stylesheet" href="/css/components.css"/>
+
+  
+  <style>
+    .site-header__burger{display:flex!important}
+    .site-header__nav,.site-header__actions{display:none}
+    .site-header__mobile{display:none!important}
+    @media(min-width:768px){
+      .site-header__burger{display:none!important}
+      .site-header__nav,.site-header__actions{display:flex!important}
+    }
+    @media(max-width:767px){
+      .site-header__mobile[aria-hidden="false"]{display:flex!important}
+    }
+  </style>
+
+  
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="site-header">
+  <div class="site-header__inner">
+    <a href="/index.html" class="site-header__logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      MySite
+    </a>
+
+    <nav class="site-header__nav">
+      
+        <a href="/index.html"
+           class="site-header__nav-link">
+          Home
+        </a>
+      
+        <a href="/about.html"
+           class="site-header__nav-link">
+          Tentang
+        </a>
+      
+        <a href="/blog.html"
+           class="site-header__nav-link">
+          Blog
+        </a>
+      
+        <a href="/contact.html"
+           class="site-header__nav-link is-active">
+          Kontak
+        </a>
+      
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="/contact.html" class="btn btn--primary btn--sm">Hubungi Kami</a>
+    </div>
+
+    <button id="menu-toggle"
+            class="site-header__burger"
+            aria-label="Toggle menu"
+            aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu"
+       class="site-header__mobile"
+       aria-hidden="true">
+    
+      <a href="/index.html"
+         class="site-header__mobile-link">
+        Home
+      </a>
+    
+      <a href="/about.html"
+         class="site-header__mobile-link">
+        Tentang
+      </a>
+    
+      <a href="/blog.html"
+         class="site-header__mobile-link">
+        Blog
+      </a>
+    
+      <a href="/contact.html"
+         class="site-header__mobile-link is-active">
+        Kontak
+      </a>
+    
+    <a href="/contact.html" class="btn btn--primary btn--sm site-header__mobile-cta">
+      Hubungi Kami
+    </a>
+  </div>
+</header>
+
+
+  <main class="flex-1">
+    
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge badge--gray">Kontak</span>
+      <h1 class="page-hero__title">Hubungi Kami</h1>
+      <p class="page-hero__desc">Kami akan membalas dalam 1x24 jam.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container--sm">
+      <div class="form-stack reveal">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap <span class="required">*</span></label>
+          <input type="text" class="form-input" placeholder="Nama lengkap kamu" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email <span class="required">*</span></label>
+          <input type="email" class="form-input" placeholder="email@contoh.com" />
+          <span class="form-hint">Kami tidak akan menyebarkan email kamu.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Topik</label>
+          <select class="form-select">
+            <option>Pilih topik...</option>
+            <option>Pertanyaan umum</option>
+            <option>Kerjasama</option>
+            <option>Bug report</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pesan <span class="required">*</span></label>
+          <textarea class="form-textarea" placeholder="Tulis pesanmu di sini..."></textarea>
+        </div>
+        <label class="form-check">
+          <input type="checkbox" />
+          <span>Saya setuju dengan syarat dan ketentuan</span>
+        </label>
+        <div style="display:flex; gap: 0.75rem; padding-top: 0.5rem;">
+          <button class="btn btn--primary btn--lg">Kirim Pesan</button>
+          <a href="/index.html" class="btn btn--ghost btn--lg">← Kembali</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  </main>
+
+  <footer class="site-footer">
+  <div style="max-width:72rem;margin:0 auto;padding:3rem 1rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;">
+
+      <div>
+        <p style="color:#fff;font-weight:700;font-size:1.125rem;margin-bottom:.75rem;">MySite</p>
+        <p style="font-size:.875rem;line-height:1.75;color:#9ca3af;">
+          Boilerplate modern — Nunjucks + Tailwind CSS 4 + SCSS.
+        </p>
+      </div>
+
+      <div>
+        <p style="color:#fff;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;">Navigasi</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem;">
+          
+            <li>
+              <a href="/index.html" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                Home
+              </a>
+            </li>
+          
+            <li>
+              <a href="/about.html" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                Tentang
+              </a>
+            </li>
+          
+            <li>
+              <a href="/blog.html" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                Blog
+              </a>
+            </li>
+          
+            <li>
+              <a href="/contact.html" style="font-size:.875rem;color:#9ca3af;text-decoration:none;transition:color .15s;"
+                 onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                Kontak
+              </a>
+            </li>
+          
+        </ul>
+      </div>
+
+      <div>
+        <p style="color:#fff;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;">Kontak</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem;font-size:.875rem;">
+          <li>
+            <a href="mailto:hello@mysite.com" style="color:#9ca3af;text-decoration:none;"
+               onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+              hello@mysite.com
+            </a>
+          </li>
+          <li style="color:#6b7280;">Bandung, Indonesia</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #1f2937;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;font-size:.75rem;color:#4b5563;">
+      <p>&copy; 2026 MySite. All rights reserved.</p>
+      <p>Built with Nunjucks + Tailwind CSS 4</p>
+    </div>
+  </div>
+</footer>
+
+
+  <script type="module" src="/js/main.bundle.js"></script>
+  
+</body>
+</html>

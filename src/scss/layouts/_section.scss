@@ -1,0 +1,76 @@
+// layouts/_section.scss
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins"    as m;
+
+.container    { @include m.container(1280px); }
+.container--sm { @include m.container(768px); }
+.container--md { @include m.container(1024px); }
+
+.section {
+  padding-block: v.sp(16);
+  @include m.bp("lg") { padding-block: v.sp(24); }
+  &--alt { background: v.color("gray-50"); }
+
+  &__header { margin-bottom: v.sp(12); max-width: 640px; &--center { text-align: center; margin-inline: auto; } }
+  &__label  { display: inline-block; font-size: v.fs("xs"); font-weight: 700; color: v.color("primary"); text-transform: uppercase; letter-spacing: .1em; margin-bottom: v.sp(3); }
+  &__title  { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -.025em; color: v.color("gray-900"); margin-bottom: v.sp(4); }
+  &__desc   { font-size: v.fs("lg"); color: v.color("gray-500"); line-height: 1.75; }
+}
+
+.page-hero {
+  background: v.color("gray-50");
+  border-bottom: 1px solid v.color("gray-200");
+  padding-block: v.sp(14);
+  .badge { margin-bottom: v.sp(4); }
+  &__title { font-size: clamp(2rem,4vw,3rem); font-weight: 800; color: v.color("gray-900"); letter-spacing: -.03em; margin-bottom: v.sp(3); }
+  &__desc  { font-size: v.fs("lg"); color: v.color("gray-500"); max-width: 600px; }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: v.sp(8);
+  @include m.bp("md") { grid-template-columns: repeat(4,1fr); }
+}
+
+.stat-item {
+  text-align: center;
+  &__value { font-size: clamp(2rem,4vw,3rem); font-weight: 800; color: v.color("primary"); line-height: 1; margin-bottom: v.sp(2); }
+  &__label { font-size: v.fs("sm"); color: v.color("gray-500"); }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+  gap: v.sp(4);
+}
+
+.component-showcase { display: flex; flex-direction: column; gap: v.sp(8); }
+
+.showcase-group {
+  &__label { font-size: v.fs("sm"); font-weight: 500; color: v.color("gray-500"); margin-bottom: v.sp(3); }
+  &__row   { display: flex; flex-wrap: wrap; align-items: center; gap: v.sp(2); }
+}
+
+.form-stack { display: flex; flex-direction: column; gap: v.sp(4); max-width: 480px; }
+
+.canvas-container {
+  position: relative; width: 100%;
+  canvas { display: block; width: 100%!important; height: 100%!important; }
+  &--section { height: 400px; @include m.bp("lg") { height: 560px; } }
+}
+
+// ── Two-column layout (used in about page) ────────────────────
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.sp(10);
+  align-items: center;
+
+  @include m.bp("lg") {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__text  { }
+  &__visual { }
+}

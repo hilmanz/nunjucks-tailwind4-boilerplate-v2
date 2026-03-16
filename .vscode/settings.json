@@ -1,0 +1,7 @@
+{
+  "tailwindCSS.experimental.configFile": "tailwind.config.js",
+  "tailwindCSS.includeLanguages": { "nunjucks": "html" },
+  "files.associations": { "*.njk": "html" },
+  "editor.quickSuggestions": { "strings": true },
+  "tailwindCSS.classAttributes": ["class", "className"]
+}

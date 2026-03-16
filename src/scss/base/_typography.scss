@@ -1,0 +1,20 @@
+// base/_typography.scss
+@use "../abstracts/variables" as v;
+@use "sass:string";
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: v.color("gray-900");
+  margin: 0;
+}
+
+code {
+  font-family: string.unquote(v.$font-mono);
+  font-size: 0.875em;
+  background: v.color("gray-100");
+  padding: 0.15em 0.4em;
+  border-radius: v.r("sm");
+  color: v.color("primary-dark");
+}

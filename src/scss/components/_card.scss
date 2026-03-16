@@ -1,0 +1,26 @@
+// components/_card.scss
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins"    as m;
+
+.card {
+  background: #fff; border-radius: v.r("2xl");
+  padding: v.sp(6); border: 1px solid v.color("gray-200");
+  transition: border-color v.$ease, box-shadow v.$ease, transform v.$ease;
+
+  &__header { display: flex; align-items: flex-start; gap: v.sp(3); margin-bottom: v.sp(4); }
+  &__icon   { font-size: 2rem; flex-shrink: 0; line-height: 1; }
+  &__body   { flex: 1; min-width: 0; }
+  &__title  { font-size: v.fs("base"); font-weight: 600; color: v.color("gray-900"); @include m.truncate; transition: color v.$ease-fast; }
+  &__desc   { font-size: v.fs("sm"); color: v.color("gray-500"); margin-top: v.sp(1); @include m.line-clamp(2); }
+  &__tag    { display: inline-flex; align-items: center; padding: v.sp(.5) v.sp(2.5); border-radius: 9999px; font-size: v.fs("xs"); font-weight: 500; background: v.color("primary-light"); color: v.color("primary-dark"); margin-bottom: v.sp(1.5); }
+  &__footer { margin-top: v.sp(4); padding-top: v.sp(4); border-top: 1px solid v.color("gray-100"); display: flex; align-items: center; justify-content: space-between; }
+  &__date   { font-size: v.fs("xs"); color: v.color("gray-400"); }
+  &__read-more { font-size: v.fs("xs"); color: v.color("primary"); font-weight: 500; }
+
+  &--hover {
+    cursor: pointer;
+    &:hover { border-color: v.color("primary"); box-shadow: v.sh("lg"); transform: translateY(-3px); .card__title { color: v.color("primary"); } }
+  }
+  &--flat  { border-color: transparent; background: v.color("gray-50"); }
+  &--link  { display: block; text-decoration: none; }
+}

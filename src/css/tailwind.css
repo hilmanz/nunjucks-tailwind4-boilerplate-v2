@@ -1,0 +1,44 @@
+/* ============================================================
+   src/css/tailwind.css — Tailwind CLI entry point
+   
+   Dikompile oleh: tailwindcss -i src/css/tailwind.css -o public/css/tw.css
+   
+   @source path adalah RELATIF dari file ini (src/css/):
+     ../templates  =  src/templates/   ← NJK pages
+     ../../public  =  public/          ← HTML hasil compile
+   ============================================================ */
+
+@import "tailwindcss";
+
+@source "../templates";
+@source "../../public";
+
+@theme {
+  --color-brand:       #2563eb;
+  --color-brand-dark:  #1d4ed8;
+  --color-brand-light: #dbeafe;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/*
+  @layer components — gunakan @apply di sini untuk custom classes
+  yang ingin pakai Tailwind utilities.
+  
+  Contoh:
+    .my-card { @apply bg-white rounded-xl border border-gray-200 p-6; }
+*/
+@layer components {
+  .tw-btn {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply px-5 py-2.5 rounded-xl text-sm font-medium;
+    @apply transition-all duration-200 cursor-pointer no-underline whitespace-nowrap;
+  }
+  .tw-btn-primary   { @apply bg-blue-600 text-white hover:bg-blue-700 shadow-sm; }
+  .tw-btn-secondary { @apply bg-gray-900 text-white hover:bg-gray-700; }
+  .tw-btn-outline   { @apply border border-gray-300 text-gray-700 hover:bg-gray-50 bg-transparent; }
+  .tw-btn-ghost     { @apply text-gray-600 hover:bg-gray-100 bg-transparent; }
+
+  .tw-card       { @apply bg-white rounded-2xl border border-gray-200 p-6 transition-all duration-200; }
+  .tw-card-hover { @apply hover:border-blue-300 hover:shadow-lg hover:-translate-y-1; }
+}
